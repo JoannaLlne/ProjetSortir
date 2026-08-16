@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/form.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% endblock %}
+
+{% block title %}Modification de {{ ville.nom }}{% endblock %}
+
+{% block body %}
+    <h1>Modification de {{ ville.nom }}</h1>
+    <section>
+        {{ form_start(villeForm) }}
+        {{ form_widget(villeForm) }}
+        <button class="btnAdmin me-3" type="submit">Modifier</button>
+        {{ form_end(villeForm) }}
+    </section>
+{% endblock %}

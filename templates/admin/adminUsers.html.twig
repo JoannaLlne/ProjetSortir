@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% endblock %}
+
+{% block title %}Administration{% endblock %}
+
+{% block body %}
+
+
+<div class="example-wrapper">
+    <h1>Gérer les utilisateurs</h1>
+</div>
+
+    <form method="get">
+        <select name="campus">
+            <option value="">-- Tous les campus --</option>
+            {% for campus in campus %}
+                <option value="{{ campus.nom }}" {% if app.request.query.get('campus') == campus.nom %}selected{% endif %}>
+                    {{ campus.nom }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button class="btnAdmin" type="submit">Filtrer</button>
+
+
+    </form>
+
+
+
+    {# tableau utilisateurs #}
+    <div>
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Pseudo</th>
+                <th>Nom</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% for utilisateur in utilisateurs %}
+                <tr>
+                    <td><a href="{{ path('profil_show', {'id': utilisateur.id}) }}">{{ utilisateur.pseudo }}</a></td>
+                    <td>{{ utilisateur.nom }} {{ utilisateur.prenom }}</td>
+                    <td>
+                        <div class="tdBtn table-responsive">
+                            <a href="{{ path('adminUsers_update', {id: utilisateur.id}) }}">Modifier</a>
+
+                            {% if utilisateur.actif %}
+                                <form action="{{ path('admin_users') }}" method="post">
+                                    <input type="hidden" name="id" value="{{ utilisateur.id }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token('desactive-' ~ utilisateur.id) }}">
+                                    <button class="btn">Désactiver</button>
+                                </form>
+
+                            {% else %}
+                                <form action="{{ path('admin_users') }}" method="post">
+                                    <input type="hidden" name="id" value="{{ utilisateur.id }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token('reactive-' ~ utilisateur.id) }}">
+                                    <button class="btn">Réactiver</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+    <button type="submit" class="btnAdmin" > <a  href="{{ path('admin_home')}}">Retour</a></button>
+    <button type="submit" class="btnAdmin"> <a href="{{ path('adminUsers_create') }}">Créer un utilisateur</a></button>
+
+
+
+
+{% endblock %}

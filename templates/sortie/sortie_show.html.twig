@@ -1,0 +1,136 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/form.css') }}">
+{% endblock %}
+
+{% block title %}Sortie{% endblock %}
+
+{% block body %}
+    <div>
+        {% if sortie.etatSortie.libelle == 'Annulée' %}
+            <h1>##ANNULEE## <br>
+                Sortie {{ sortie.nom }}</h1>
+        {% else %}
+        <h1>Sortie {{ sortie.nom }}</h1>
+        {% endif %}
+
+    </div>
+
+
+
+    {% if sortie.etatSortie.libelle == 'Annulée' %}
+        <div>
+            <table class="table">
+                <tr>
+                    <th>Sortie</th>
+                    <td>{{ sortie.nom }}</td>
+                </tr>
+                <tr>
+                    <th>Organisateur</th>
+                    <td>{{ sortie.organisateur.pseudo }}</td>
+                </tr>
+                <tr>
+                    <th>Etat</th>
+                    <td>{{ sortie.etatSortie.libelle }}</td>
+                </tr>
+                <tr>
+                    <th>Motif de l'annulation</th>
+                    <td>{{ sortie.motifAnnulation }}</td>
+                </tr>
+
+            </table>
+        </div>
+
+    {% else %}
+    <div>
+        <table class="table">
+            <tr>
+                <th>Sortie</th>
+                <td>{{ sortie.nom }}</td>
+            </tr>
+            <tr>
+                <th>Campus</th>
+                <td>{{ sortie.campus.nom }}</td>
+            </tr>
+            <tr>
+                <th>Date et heure de la sortie</th>
+                <td>{{ sortie.dateHeureDebut ? sortie.dateHeureDebut|date('d/m/Y à H:i') }}</td>
+            </tr>
+            <tr>
+                <th>Date limite l'inscription</th>
+                <td>{{ sortie.dateLimiteInscription ? sortie.dateLimiteInscription|date('d/m/Y') }}</td>
+            </tr>
+            <tr>
+                <th>Nombre de places</th>
+                <td>{{ sortie.nbInscriptionMax }}</td>
+            </tr>
+            <tr>
+                <th>Durée (en minutes)</th>
+                <td>{{ sortie.duree}}</td>
+            </tr>
+            <tr>
+                <th>Lieu</th>
+                <td>{{ sortie.lieu.nom }}</td>
+            </tr>
+            <tr>
+                <th>Rue</th>
+                <td>{{ sortie.lieu.rue }}</td>
+            </tr>
+            <tr>
+                <th>Code postal</th>
+                <td>{{ sortie.lieu.villes.codePostal }}</td>
+            </tr>
+            <tr>
+                <th>Latitude / Longitude</th>
+                <td>{{ sortie.lieu.latitude }} / {{ sortie.lieu.longitude }}</td>
+            </tr>
+
+
+
+            <tr>
+                <th>Description et infos</th>
+                <td>{{ sortie.infosSortie }}</td>
+            </tr>
+
+        </table>
+    </div>
+
+    <div>
+        <h4>Liste des participants inscrits</h4>
+    </div>
+
+    <div>
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Pseudo</th>
+                <th>Nom</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% if sortie.utilisateursInscrits|length > 0 %}
+                {% for participant in sortie.utilisateursInscrits %}
+                    <tr>
+                        {% if app.user and app.user.id == participant.id %}
+                        <td>{{ participant.pseudo }}</td>
+                        <td>{{ participant.nom }} {{ participant.prenom }}</td>
+                        {% else %}
+                        <td><a href="{{ path('profil_show', {id: participant.id}) }}">{{ participant.pseudo }}</a></td>
+                        <td>{{ participant.nom }} {{ participant.prenom }}</td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="2">Aucun participant inscrit</td>
+                </tr>
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}
+
+
+{% endblock %}

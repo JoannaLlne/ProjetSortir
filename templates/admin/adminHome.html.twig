@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page Admin{% endblock %}
+
+{% block body %}
+
+    <h1>Page d'administration</h1>
+
+    <div id="adminBtn">
+    <a href="{{ path('admin_campus') }}" class="btnClick">Gérer les campus</a>
+    <a href="{{ path('admin_villes') }}" class="btnClick">Gérer les villes</a>
+    <a href="{{ path('admin_users') }}" class="btnClick">Gérer les utilisateurs</a>
+    </div>
+
+{% endblock %}

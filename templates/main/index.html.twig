@@ -1,0 +1,134 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Sortir{% endblock %}
+
+{% block body %}
+    <section class="container-fluid p-2">
+        <section class="d-flex flex-column align-items-end me-4">
+            <span>Bienvenue  {{ app.user.prenom }} {{ app.user.nom }} !</span>
+            <span>Date du jour : {{ "now"|date("d/m/Y") }}</span>
+        </section>
+        <h1 class="fs-5 m-2 ">Filtrer les sorties :</h1>
+        {{ form_start(form) }}
+        <div class=" d-none d-md-block">
+            <div class="d-flex justify-content-around m-3">
+                <div class="col-3">
+                    {{ form_row(form.campus) }}
+                    {{ form_row(form.nomSortie) }}
+                    <datalist id="sortie-datalist">
+                        {% for sortie in listeNomsSorties %}
+                        <option value="{{ sortie.nom }}">
+                            {% endfor %}
+                    </datalist>
+                    <div class="d-flex justify-content-between">
+                        {{ form_row(form.dateDebut) }} {{ form_row(form.dateFin) }}
+                    </div>
+                </div>
+                <div class="col-3">
+                    {{ form_row(form.isOrganisateur) }}
+                    {{ form_row(form.isInscrit) }}
+                    {{ form_row(form.isNonInscrit) }}
+                    {{ form_row(form.isTermine) }}
+
+                </div>
+                <div class="col-3">
+                    <button class="btnAdmin">Rechercher</button>
+                </div>
+            </div>
+        </div>
+        {{ form_end(form) }}
+        <section>
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th scope="col">Nom de la sortie</th>
+                    <th scope="col">Date de la sortie</th>
+                    <th scope="col">Clôture d'inscription</th>
+                    <th scope="col">Inscrits / Places</th>
+                    <th scope="col">Etat</th>
+                    <th scope="col">Inscrit</th>
+                    <th scope="col">Organisateur</th>
+                    <th scope="col">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for sortie in sorties %}
+                    <tr>
+                        {# premiere condition : affiche les sorties non "historisées" #}
+                        {% if sortie.dateHeureDebut > date('-30 days') %}
+                        <td>{{ sortie.nom }}</td>
+                        <td>{{ sortie.dateHeureDebut|date("d-m-Y / H:s") }}</td>
+                        <td>{{ sortie.dateLimiteInscription|date("d-m-Y") }}</td>
+                        <td>{{ sortie.utilisateursInscrits|length }} / {{ sortie.nbInscriptionMax }}</td>
+                        <td>{{ sortie.etatSortie.libelle }}</td>
+                        <td>
+                            {% if app.user in sortie.utilisateursInscrits %}
+                                X
+                            {% endif %}
+                        </td>
+                        <td>
+                            {# si l'user est l'organisateur : pas de lien vers son profil #}
+                            {% if app.user.id == sortie.organisateur.id %}
+                                {{ sortie.organisateur.pseudo }}
+                            {% else %}
+                                <a href="{{ path('profil_show', {'id': sortie.organisateur.id}) }}">{{ sortie.organisateur.pseudo }}</a>
+                            {% endif %}
+                        </td>
+
+
+                        <td>
+                            <div class="tdBtn table-responsive">
+                                {% if app.user in sortie.utilisateursInscrits %}
+                                    <a href="{{ path('sortie_show', {'id': sortie.id}) }}" class="btn">Afficher</a>
+                                    {% if sortie.etatSortie.libelle != 'Terminée' %}
+                                        <form action="{{ path('sortie_desister', {'id': sortie.id}) }}" method="post">
+                                            <input type="hidden" name="csrf_token"
+                                                   value="{{ csrf_token('desister'~sortie.id) }} ">
+                                            <button class="btn">Se désister</button>
+                                        </form>
+                                    {% endif %}
+
+                                {% else %}
+                                    <a href="{{ path('sortie_show', {'id': sortie.id}) }}" class="btn">Afficher</a>
+                                    {% if sortie.etatSortie.libelle == 'Ouverte' and sortie.dateLimiteInscription > "now" %}
+                                        <form action="{{ path('sortie_inscrireUtilisateur', {'id': sortie.id}) }}"
+                                              method="post">
+                                            <input type="hidden" name="csrf_token"
+                                                   value="{{ csrf_token('inscription-'~sortie.id) }}">
+                                            <button class="btn ">S'inscrire</button>
+                                        </form>
+                                    {% endif %}
+                                {% endif %}
+
+                                {% if app.user == sortie.organisateur %}
+                                    {% if sortie.etatSortie.libelle == 'En création' %}
+                                        <form action="{{ path('sortie_update', {'id': sortie.id}) }}" method="get">
+                                            <input type="hidden" name="csrf_token"
+                                                   value="{{ csrf_token('update-'~sortie.id) }}">
+                                            <button class="btn ">Modifier</button>
+                                        </form>
+                                        <form action="{{ path('sortie_publish', {'id': sortie.id}) }}" method="post">
+                                            <input type="hidden" name="csrf_token"
+                                                   value="{{ csrf_token('publish-'~sortie.id) }}">
+                                            <button class="btn ">Publier</button>
+                                        </form>
+                                        <form action="{{ path('sortie_delete', {'id': sortie.id}) }}" method="post">
+                                            <input type="hidden" name="_token"
+                                                   value="{{ csrf_token('delete-sortie-' ~ sortie.id) }}">
+                                            <button class="btn">Supprimer</button>
+                                        </form>
+                                    {% elseif sortie.etatSortie.libelle == 'Ouverte' %}
+                                        <a href="{{ path('sortie_cancel', {id: sortie.id}) }}" class="btn">Annuler</a>
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+                        </td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </section>
+        <a class="btnAdmin m-3" href="{{ path('sortie_create') }}" type="button">Créer une sortie !</a>
+    </section>
+{% endblock %}

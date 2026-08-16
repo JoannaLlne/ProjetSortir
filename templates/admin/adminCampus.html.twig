@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+        {% block stylesheets %}
+            <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+        {% endblock %}
+
+{% block title %}Les campus{% endblock %}
+
+{% block body %}
+
+    <h1 id="adminH1">Gérer les campus</h1>
+
+    <section class="containerCampus">
+
+        <h5>Filtrer les sites</h5>
+
+        <div class="filterCampus">
+            {# Filtre SEARCH #}
+            <form method="get" action="{{ path('admin_campus') }}" >
+                <label for="search">Le nom contient</label>
+                <input
+                    id="search"
+                    type="text"
+                    name="search"
+                    value="{{ search }}"
+                    placeholder="&#128269 Rechercher">
+                <button type="submit" class="btnAdmin">Filtrer</button>
+                {# Ajout d'un bouton reset pour annuler le filtrage #}
+                {% if search %}
+                    <a href="{{ path('admin_campus') }}" class="btnAdmin">Réinitialiser</a>
+                {% endif %}
+            </form>
+        </div>
+
+        <section>
+            {{ form_start(campusForm) }}
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th scope="col">Campus</th>
+                    <th scope="col">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for campus in campusSearch %}
+                    <tr>
+                        <td>{{ campus.nom }}</td>
+                        <td>
+                            <a id="suppr" href="{{ path('campus_delete', {'id': campus.id,'_token': csrf_token('delete-campus' ~ campus.id)}) }}">Supprimer</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+
+                <tr>
+                    <td>
+                        {{ form_row(campusForm.nom) }}
+                    </td>
+                    <td>
+                        <button class="btnAdmin" type="submit">Ajouter</button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            {{ form_end(campusForm) }}
+        </section>
+    </section>
+    <button class="btnAdmin"><a href="{{ path('admin_home') }}" >Retour</a></button>
+{% endblock %}

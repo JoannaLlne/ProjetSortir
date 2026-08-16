@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+   {#  <link rel="stylesheet" href="{{ asset('styles/form.css') }}">#}
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% endblock %}
+
+{% block title %}Administration des villes{% endblock %}
+
+{% block body %}
+    <h1>Gérer les villes</h1>
+    <section>
+        <h2 class="fs-5">Filtrer les villes</h2>
+        {{ form_start(filtreForm) }}
+        {{ form_row(filtreForm.nom) }}
+        <datalist id="ville-datalist">
+            {% for nom in listeNoms %}
+                <option value="{{ nom.nom }}">
+            {% endfor %}
+        </datalist>
+        <div class="d-flex mb-3">
+            <button  class="btnAdmin me-3" type="submit">Rechercher</button>
+            <a class="btnAdmin text-decoration-none" href="{{ path('admin_villes') }}" >Reinitialiser</a>
+        </div>
+
+        {{ form_end(filtreForm) }}
+    </section>
+    <section>
+        {{ form_start(villesForm) }}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Ville</th>
+                    <th scope="col">Code Postal</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for ville in villes %}
+                <tr>
+                    <td>{{ ville.nom }}</td>
+                    <td>{{ ville.codePostal }}</td>
+                    <td>
+                        <a class="btn" href="{{ path('admin_updateVille', {id: ville.id}) }}">Modifier</a>
+                        <a class="btn"
+                           href="{{ path('admin_deleteVille', {'id': ville.id, '_token' : csrf_token('delete'~ville.id)}) }}"
+                           data-turbo-prefetch="false">Supprimer</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            <tr>
+                <td>
+                    {{ form_row(villesForm.nom) }}
+                </td>
+                <td>
+                    {{ form_row(villesForm.codePostal) }}
+                </td>
+                <td>
+                    <button class="btn" type="submit">Ajouter</button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        {{ form_end(villesForm) }}
+    </section>
+  <a class="btnAdmin" href="{{ path('admin_home') }}" type="button">Retour</a>
+{% endblock %}

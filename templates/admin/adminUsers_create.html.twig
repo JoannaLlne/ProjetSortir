@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% endblock %}
+
+{% block title %}Créer un utilisateur{% endblock %}
+
+{% block body %}
+
+    <div class="containerForm">
+        <h1>Créer un utilisateur</h1>
+        <ul class="containerInput" >
+            <li> {{ form_start(utilisateurForm) }} </li>
+            <li> {{ form_row(utilisateurForm.campus) }} </li>
+            <li> {{ form_row(utilisateurForm.pseudo) }} </li>
+            <li> {{ form_row(utilisateurForm.prenom) }} </li>
+            <li> {{ form_row(utilisateurForm.nom) }} </li>
+            <li> {{ form_row(utilisateurForm.telephone) }} </li>
+            <li> {{ form_row(utilisateurForm.email) }} </li>
+            <li> {{ form_row(utilisateurForm.password) }} </li>
+            <li> {{ form_row(utilisateurForm.image) }} </li>
+        </ul>
+
+        <button type="submit" class="btnAdmin" >Enregistrer</button>
+        <button type="submit" class="btnAdmin" > <a  href="{{ path('admin_users')}}">Retour</a></button>
+
+        {{ form_end(utilisateurForm) }}
+    </div>
+
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/form.css') }}">
+{% endblock %}
+
+{% block title %}Annuler une sortie{% endblock %}
+
+{% block body %}
+    <div>
+        <h1>Annuler une sortie</h1>
+    </div>
+
+    <form id="cancel-sortie-form" method="post" action="{{ path('sortie_cancel', {id: sortie.id}) }}"
+          data-turbo="false"
+          onsubmit="return confirm('Voulez-vous annuler cette sortie ?');">
+        <input type="hidden" name="_token" value="{{ csrf_token('cancel-' ~ sortie.id) }}">
+
+        <table class="table">
+            <tr>
+                <th>Nom de la sortie</th>
+                <td>{{ sortie.nom }}</td>
+            </tr>
+            <tr>
+                <th>Date et heure de la sortie</th>
+                <td>{{ sortie.dateHeureDebut ? sortie.dateHeureDebut|date('d/m/Y à H:i') }}</td>
+            </tr>
+            <tr>
+                <th>Campus</th>
+                <td>{{ sortie.campus.nom }}</td>
+            </tr>
+            <tr>
+                <th>Lieu</th>
+                <td>{{ sortie.lieu.nom }}</td>
+            </tr>
+            <tr>
+                <th>Motif</th>
+                <td><textarea name="motif" rows="10" cols="50"></textarea></td>
+            </tr>
+        </table>
+
+        <button type="submit" class="btnSave">Enregistrer</button>
+    </form>
+{% endblock %}
+
+
+
+

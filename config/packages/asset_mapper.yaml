@@ -1,0 +1,11 @@
+framework:
+    asset_mapper:
+        paths:
+            assets/: ''
+            vendor/symfony/ux-live-component/assets/dist: '@symfony/ux-live-component'
+        missing_import_mode: strict
+
+when@prod:
+    framework:
+        asset_mapper:
+            missing_import_mode: warn

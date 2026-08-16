@@ -1,0 +1,95 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/form.css') }}">
+{% endblock %}
+
+{% block title %} Modifier une sortie {% endblock %}
+
+{% block body %}
+
+    <h1>Modifier une sortie</h1>
+
+<div class="containerForm">
+    <ul id="containerInput" >
+        <li> {{ form_start(sortieModifForm) }} </li>
+        <li class="input1"> {{ form_row(sortieModifForm.nom) }} </li>
+        <li class="input2"> {{ form_row(sortieModifForm.dateHeureDebut) }} </li>
+        <li class="input3"> {{ form_row(sortieModifForm.dateLimiteInscription) }} </li>
+        <li class="input4"> {{ form_row(sortieModifForm.nbInscriptionMax) }} </li>
+        <li class="input5"> {{ form_row(sortieModifForm.duree) }} </li>
+        <li class="liTA"> {{ form_row(sortieModifForm.infosSortie) }} </li>
+
+        <li class="input6"> {{ form_row(sortieModifForm.campus) }} </li>
+
+        <div class="col">
+        <li class="input7"> {{ form_row(sortieModifForm.lieu) }} </li>
+        <li >
+            <label>Rue</label>
+            <input type="text" id="lieu-rue" value="{{ sortie.lieu ? sortie.lieu.rue : '' }}" disabled>
+        </li>
+        <li >
+            <label>Code postal</label>
+            <input type="text" id="lieu-cp" value="{{ sortie.lieu and sortie.lieu.villes ? sortie.lieu.villes.codePostal : '' }}" disabled>
+        </li>
+
+
+            <li >
+                <label>Latitude</label>
+                <input type="text" id="lieu-latitude" value="{{ sortie.lieu ? sortie.lieu.latitude : '' }}" disabled>
+            </li>
+            <li >
+                <label>Longitude</label>
+                <input type="text" id="lieu-longitude" value="{{ sortie.lieu ? sortie.lieu.longitude : '' }}" disabled>
+            </li>
+        </div>
+
+
+    </ul>
+
+    <div class="btnList">
+        {{ form_widget(sortieModifForm.save) }}
+        {{ form_widget(sortieModifForm.published) }}
+
+        <button type="submit" form="delete-sortie-form" class="btnDelete">Supprimer</button>
+
+        <button class="btnReturn">
+            <a href="{{ path('main_index') }}">Retour à la liste</a>
+        </button>
+    </div>
+
+    {{ form_end(sortieModifForm) }}
+
+    <form id="delete-sortie-form" method="post" action="{{ path('sortie_delete', {id: sortie.id}) }}"
+          onsubmit="return confirm('Supprimer définitivement cette sortie ?');">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete-sortie-' ~ sortie.id) }}">
+    </form>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const select = document.querySelector('select[id$="_lieu"]');
+            if (!select) return;
+
+            function chargerInfosLieu(lieuId) {
+                if (!lieuId) return;
+                fetch(`/lieu/${lieuId}/infos`)
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById('lieu-rue').value = data.rue ?? '';
+                        document.getElementById('lieu-cp').value = data.codePostal ?? '';
+                        document.getElementById('lieu-latitude').value = data.latitude ?? '';
+                        document.getElementById('lieu-longitude').value = data.longitude ?? '';
+                    })
+                    .catch(error => console.error('Erreur:', error));
+            }
+
+            chargerInfosLieu(select.value);
+            select.addEventListener('change', function () {
+                chargerInfosLieu(this.value);
+            });
+        });
+
+    </script>
+
+{% endblock %}
+

@@ -1,0 +1,115 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/form.css') }}">
+{% endblock %}
+
+{% block title %}Créer une sortie{% endblock %}
+
+{% block body %}
+
+    <h1 id="createSortie">Créer une sortie</h1>
+
+    <div class="containerForm">
+
+        {{ form_start(sortieForm) }}
+
+        <ul id="containerInput">
+
+            <li class="input1">
+                {{ form_row(sortieForm.nom) }}
+            </li>
+
+            <li class="input2">
+                {{ form_row(sortieForm.dateHeureDebut) }}
+            </li>
+
+            <li class="input3">
+                {{ form_row(sortieForm.dateLimiteInscription) }}
+            </li>
+
+            <li class="input4">
+                {{ form_row(sortieForm.nbInscriptionMax) }}
+            </li>
+
+            <li class="input5">
+                {{ form_row(sortieForm.duree) }}
+            </li>
+
+            <li class="liTA">
+                {{ form_row(sortieForm.infosSortie) }}
+            </li>
+
+            <li class="input6">
+                {{ form_row(sortieForm.campus) }}
+            </li>
+
+            <li class="input7">
+                {{ form_row(sortieForm.lieu) }}
+            </li>
+
+            <li class="input8">
+                {{ form_row(sortieForm.rue) }}
+            </li>
+
+            <li class="input9">
+                {{ form_row(sortieForm.codePostal) }}
+            </li>
+
+            <div class="row">
+            <li class="col">
+                {{ form_row(sortieForm.latitude) }}
+            </li>
+
+            <li class="col">
+                {{ form_row(sortieForm.longitude) }}
+            </li>
+            </div>
+        </ul>
+
+        <div class="btnList">
+            {{ form_widget(sortieForm.save) }}
+            {{ form_widget(sortieForm.published) }}
+
+            <button class="btnReturn">
+                <a href="{{ path('main_index') }}">Retour à la liste</a>
+            </button>
+        </div>
+
+        {{ form_end(sortieForm) }}
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const lieuSelect = document.getElementById('{{ sortieForm.lieu.vars.id }}');
+
+            const rue = document.getElementById('{{ sortieForm.rue.vars.id }}');
+            const latitude = document.getElementById('{{ sortieForm.latitude.vars.id }}');
+            const longitude = document.getElementById('{{ sortieForm.longitude.vars.id }}');
+            const codePostal = document.getElementById('{{ sortieForm.codePostal.vars.id }}');
+
+            lieuSelect.addEventListener('change', function () {
+
+                const option = this.options[this.selectedIndex];
+
+                if (!option.value) {
+                    rue.value = '';
+                    latitude.value = '';
+                    longitude.value = '';
+                    codePostal.value = '';
+
+                    return;
+                }
+
+                rue.value = option.dataset.rue || '';
+                latitude.value = option.dataset.latitude || '';
+                longitude.value = option.dataset.longitude || '';
+                codePostal.value = option.dataset.codePostal || '';
+            });
+
+        });
+    </script>
+
+{% endblock %}

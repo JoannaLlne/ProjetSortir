@@ -1,0 +1,52 @@
+
+h5 {
+    font-size: 1.1rem;
+}
+
+input {
+    width: 200px;
+    border-radius: 40px;
+    border: none;
+}
+
+.btnAdmin {
+    padding: 4px 25px;
+    background-color: #a39ba8;
+    border: 1px solid #a39ba8;
+    border-radius: 15px;
+    transition: all .2s;
+}
+
+.btnAdmin:hover {
+    transform: scale(1.1);
+}
+
+.filterCampus {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+
+    font-size: 1rem;
+    padding-bottom: 20px;
+}
+
+.table {
+    margin-top: 20px;
+}
+
+#campus_nom {
+    width: 380px;
+}
+
+#suppr {
+    background-color: transparent;
+    border: none;
+}
+
+#suppr:hover {
+    text-decoration: underline;
+}
+
+#adminH1 {
+    padding-bottom: 25px;
+}

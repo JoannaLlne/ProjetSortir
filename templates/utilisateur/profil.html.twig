@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/form.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% endblock %}
+
+{% block title %}Profil{% endblock %}
+
+{% block body %}
+    <div class="containerProfil">
+    <div>
+        {% if app.user and app.user.id == utilisateur.id %}
+            <h1>Mon profil</h1>
+
+            {% else %}
+                <h1>{{ utilisateur.pseudo}}</h1>
+        {% endif %}
+    </div>
+
+    <div class="containerInfo">
+        <div class="container-img" >
+            {#  <img src="{{ asset('images/###.jpg') }}" alt="Photo de {{ utilisateur.pseudo}}"> #}
+            {% if utilisateur.filename %}
+                <img src="{{ asset('uploads/images/'~utilisateur.filename)}}"
+                     class="card-img-top img-fluid" alt="image"/>
+            {% endif %}
+        </div>
+
+    <div class="container-txt">
+        <table class="table-responsive">
+            <tr>
+                <th>Campus</th>
+                <td>{{ utilisateur.campus.nom }}</td>
+            </tr>
+            {% if app.user and app.user.id == utilisateur.id %}
+                <tr>
+                    <th>Pseudo</th>
+                    <td>{{ utilisateur.pseudo }}</td>
+                </tr>
+            {% endif %}
+            <tr>
+                <th>Prénom</th>
+                <td>{{ utilisateur.prenom }}</td>
+            </tr>
+            <tr>
+                <th>Nom</th>
+                <td>{{ utilisateur.nom }}</td>
+            </tr>
+            <tr>
+                <th>Téléphone</th>
+                <td>{{ utilisateur.telephone }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ utilisateur.email }}</td>
+            </tr>
+        </table>
+    </div>
+    </div>
+
+
+    <div class="containerProfil-btn">
+        {% if app.user and app.user.id == utilisateur.id %}
+            <a type="button" class="btnAdmin" href="{{ path('profil_update', {id:app.user.id})}}">Modifier mon profil</a>
+        {% endif %}
+
+              <a type="button" class="btnAdmin" href="{{ path('main_index', {id:app.user.id})}}">Retour</a>
+
+    </div>
+    </div>
+{% endblock %}

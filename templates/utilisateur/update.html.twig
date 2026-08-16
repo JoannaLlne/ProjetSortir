@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/form.css') }}">
+{% endblock %}
+
+{% block title %} Mon profil {% endblock %}
+
+{% block body %}
+    {{ form_start(updateForm) }}
+    <div class="containerForm">
+        <h1>Mon profil</h1>
+    <ul class="containerInput" >
+        <li> {{ form_row(updateForm.campus) }} </li>
+        <li> {{ form_row(updateForm.pseudo) }} </li>
+        <li> {{ form_row(updateForm.prenom) }} </li>
+        <li> {{ form_row(updateForm.nom) }} </li>
+        <li> {{ form_row(updateForm.telephone) }} </li>
+        <li> {{ form_row(updateForm.email) }} </li>
+        <li> {{ form_row(updateForm.password) }} </li>
+        <li> {{ form_row(updateForm.image) }} </li>
+    </ul>
+
+    <input type="submit" class="btnSave" value="Enregistrer">
+    </div>
+    {{ form_end(updateForm) }}
+{% endblock %}
+
+

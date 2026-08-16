@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% endblock %}
+
+{% block title %} Modifier un utilisateur {% endblock %}
+
+{% block body %}
+    <div class="containerForm">
+        <h1>Modifier un utilisateur</h1>
+        <ul class="containerInput" >
+            <li> {{ form_start(updateForm) }} </li>
+            <li> {{ form_row(updateForm.campus) }} </li>
+            <li> {{ form_row(updateForm.pseudo) }} </li>
+            <li> {{ form_row(updateForm.prenom) }} </li>
+            <li> {{ form_row(updateForm.nom) }} </li>
+            <li> {{ form_row(updateForm.telephone) }} </li>
+            <li> {{ form_row(updateForm.email) }} </li>
+            <li> {{ form_row(updateForm.password) }} </li>
+            <li> {{ form_row(updateForm.image) }} </li>
+        </ul>
+
+        <button type="submit" class="btnAdmin" >Enregistrer</button>
+        <button type="submit" class="btnAdmin" > <a  href="{{ path('admin_users')}}">Retour</a></button>
+        {{ form_end(updateForm) }}
+    </div>
+
+{% endblock %}
+
